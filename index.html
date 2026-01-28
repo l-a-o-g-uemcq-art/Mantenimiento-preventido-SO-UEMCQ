@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guía Completa de Mantenimiento Preventivo Windows - UEMCQ">
+    <meta name="author" content="Luis Andres Ortiz Gonzalez">
+    <title>Mantenimiento Preventivo – UEMCQ</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #10b981; /* Verde Esmeralda */
+            --primary-dark: #059669;
+            --secondary-color: #0f766e; /* Teal oscuro */
+            --accent-color: #fbbf24; /* Ambar */
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-body: #f3f4f6;
+            --bg-white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .brand img {
+            height: 55px;
+            width: 55px;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .brand-text {
+            text-align: center;
+        }
+
+        .brand-text h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px;
+            border-radius: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            width: 100%;
+            max-width: 900px; /* Más ancho para 5 botones */
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 8px 14px; /* Padding ajustado para que quepan */
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            flex: 1 1 auto;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .nav-btn.active {
+            background: var(--bg-white);
+            color: var(--primary-dark);
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* --- MAIN --- */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* --- INICIO --- */
+        .intro-content { text-align: left; } /* Justificado para lectura */
+        
+        .intro-content p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .edu-banner {
+            background-color: #ecfdf5;
+            color: #065f46;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px dashed var(--primary-color);
+        }
+
+        .author-badge {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .author-badge strong {
+            color: var(--primary-dark);
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        /* --- ACCORDION --- */
+        .accordion-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .accordion-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .accordion-header {
+            background: #f9fafb;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-dark);
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: #f0fdf4;
+            color: var(--primary-dark);
+        }
+
+        .accordion-header .icon-left {
+            margin-right: 10px;
+            width: 24px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .accordion-header .chevron {
+            color: #9ca3af;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-header {
+            background: #e6fffa;
+            border-bottom: 1px solid #e5e7eb;
+            color: var(--primary-dark);
+        }
+
+        .accordion-item.open .accordion-header .chevron {
+            transform: rotate(180deg);
+            color: var(--primary-dark);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-in-out;
+            background: white;
+        }
+
+        .accordion-body {
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .accordion-body ul, .accordion-body ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .accordion-body li {
+            margin-bottom: 8px;
+        }
+
+        /* --- CODE & WARNINGS --- */
+        code {
+            background: #f1f5f9;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #d946ef;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #92400e;
+            margin-top: 15px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: auto;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .footer-author { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; color: var(--primary-color); }
+        .footer-links { font-size: 0.9rem; color: #9ca3af; margin-bottom: 15px; }
+
+        .edu-tag-footer {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .brand { flex-direction: column; text-align: center; }
+            .brand img { margin-bottom: 5px; }
+            h2 { font-size: 1.5rem; }
+            .card { padding: 20px; }
+            
+            nav {
+                justify-content: center;
+                gap: 8px;
+            }
+            .nav-btn {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+                flex-basis: 30%; /* 3 columnas aprox en movil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <!-- Logo UEMCQ Base64 -->
+                <img src="data:image/png;base64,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" alt="Logo UEMCQ">
+                <div class="brand-text">
+                    <h1>Mantenimiento Preventivo</h1>
+                    <p>Unidad Educativa Municipal Ciudad de Quevedo</p>
+                </div>
+            </div>
+
+            <!-- Navegación con 5 secciones -->
+            <nav>
+                <button class="nav-btn active" onclick="switchTab(event, 'inicio')">Inicio</button>
+                <button class="nav-btn" onclick="switchTab(event, 'problemas')">Problemas</button>
+                <button class="nav-btn" onclick="switchTab(event, 'soluciones')">Soluciones</button>
+                <button class="nav-btn" onclick="switchTab(event, 'basico')">M. Básico</button>
+                <button class="nav-btn" onclick="switchTab(event, 'avanzado')">M. Avanzado</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. SECCIÓN: INICIO -->
+        <section id="inicio" class="active-section">
+            <div class="card intro-content">
+                <h2>Bienvenido a la Plataforma de Mantenimiento</h2>
+                
+                <div class="edu-banner">
+                    <i class="fas fa-graduation-cap"></i> Gratuito para fines educativos
+                </div>
+
+                <h3>Propósito del Sitio</h3>
+                <p>
+                    Esta plataforma educativa está orientada a la enseñanza del mantenimiento preventivo de sistemas operativos Windows. 
+                    Aquí aprenderás, de forma breve y clara, la importancia de realizar mantenimiento periódico para mejorar el rendimiento, 
+                    prolongar la vida útil del equipo y prevenir fallas técnicas mayores.
+                </p>
+
+                <h3>Guía de Uso</h3>
+                <p>
+                    El contenido está diseñado para ser accesible y ordenado, pensado para usuarios a partir de los 13 años sin necesidad de conocimientos técnicos avanzados.
+                </p>
+                <ul style="padding-left: 20px; color: var(--text-light); margin-bottom: 20px;">
+                    <li><strong>Problemas Comunes:</strong> Identifica síntomas en tu equipo.</li>
+                    <li><strong>Soluciones:</strong> Encuentra respuestas prácticas paso a paso.</li>
+                    <li><strong>Mantenimiento Básico:</strong> Tareas esenciales para el uso diario.</li>
+                    <li><strong>Mantenimiento Avanzado:</strong> Optimización profunda del sistema.</li>
+                </ul>
+                
+                <div class="author-badge">
+                    <i class="fas fa-user-graduate fa-2x" style="color: var(--primary-dark); margin-bottom: 10px;"></i>
+                    <p>Proyecto presentado por:</p>
+                    <strong>Luis Andres Ortiz Gonzalez</strong>
+                    <p style="font-size: 0.85rem; color: #6b7280; margin-top: 5px;">Especialidad de Informática</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SECCIÓN: PROBLEMAS COMUNES -->
+        <section id="problemas">
+            <div class="card">
+                <h2>Problemas Frecuentes en Windows</h2>
+                <p style="margin-bottom: 20px; text-align: justify;">
+                    En esta sección se detallan los problemas más frecuentes que afectan el funcionamiento de los sistemas operativos Windows. 
+                    Cada problema se presenta con una explicación sencilla que permite al usuario identificar síntomas comunes. 
+                    Este apartado busca concienciar sobre las consecuencias de no realizar mantenimiento.
+                </p>
+                <div class="accordion-group">
+                    <!-- Problema 1 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-tachometer-alt icon-left"></i> Lentitud del Sistema</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>El equipo responde con lentitud al abrir programas o al realizar tareas simples. Las ventanas tardan en cargar y el cursor se mueve con retraso.</p>
+                                <p><strong>Síntoma:</strong> El procesador o el disco están trabajando al 100% constantemente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Problema 2 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-power-off icon-left"></i> Inicio Lento del Sistema</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Al encender el computador, este tarda más de lo normal en mostrar la pantalla de inicio de sesión o en cargar el escritorio después de ingresar la contraseña.</p>
+                                <p><strong>Causa probable:</strong> Excesivos programas que se cargan automáticamente al iniciar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Problema 3 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-exclamation-circle icon-left"></i> Errores Frecuentes y Congelamientos</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Aparecen ventanas emergentes de error sin motivo aparente, las aplicaciones se cierran solas ("se han cerrado inesperadamente") o la pantalla se congela obligando a reiniciar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Problema 4 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-hdd icon-left"></i> Falta de Espacio en Disco</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Windows alerta constantemente que el disco está lleno. No se pueden guardar archivos nuevos y el sistema comienza a fallar por falta de espacio temporal para operaciones.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Problema 5 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-trash-alt icon-left"></i> Acumulación de Archivos Innecesarios</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>El sistema almacena miles de archivos temporales, cachés de navegación y residuos de instalaciones que ocupan espacio vital y ralentizan la búsqueda de información.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECCIÓN: SOLUCIONES -->
+        <section id="soluciones">
+            <div class="card">
+                <h2>Soluciones Prácticas Paso a Paso</h2>
+                <p style="margin-bottom: 20px; text-align: justify;">
+                    Esta sección ofrece una respuesta directa a los problemas identificados. Las soluciones están explicadas paso a paso con un lenguaje claro, 
+                    orientadas a usuarios con conocimientos básicos y evitando procedimientos complejos.
+                </p>
+                <div class="accordion-group">
+                    <!-- Solución 1 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-sync-alt icon-left"></i> Solución para Lentitud General</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Para recuperar la fluidez del sistema:</p>
+                                <ol>
+                                    <li><strong>Reiniciar el equipo:</strong> Esto libera la memoria RAM saturada.</li>
+                                    <li>Presione <code>Ctrl + Shift + Esc</code> para abrir el Administrador de tareas.</li>
+                                    <li>En la pestaña "Procesos", cierre programas que no esté utilizando y que consuman mucho CPU.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Solución 2 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-rocket icon-left"></i> Solución para Inicio Lento</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Para acelerar el arranque de Windows:</p>
+                                <ol>
+                                    <li>Abra el <strong>Administrador de tareas</strong>.</li>
+                                    <li>Vaya a la pestaña <strong>"Inicio"</strong>.</li>
+                                    <li>Haga clic derecho sobre las aplicaciones que no necesita al encender y seleccione <strong>"Deshabilitar"</strong>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Solución 3 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-broom icon-left"></i> Solución para Espacio en Disco</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Para liberar gigabytes de espacio:</p>
+                                <ol>
+                                    <li>Presione la tecla <code>Windows + R</code>, escriba <code>cleanmgr</code> y pulse Enter.</li>
+                                    <li>Seleccione su unidad principal (C:).</li>
+                                    <li>Marque las casillas de "Archivos temporales", "Papelera de reciclaje" y "Miniaturas".</li>
+                                    <li>Clic en Aceptar para limpiar.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Solución 4 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-trash-restore icon-left"></i> Solución para Archivos Basura</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Para limpiar residuos profundos:</p>
+                                <ol>
+                                    <li>Entre en <strong>Configuración > Sistema > Almacenamiento</strong>.</li>
+                                    <li>Active la opción "Sentido de almacenamiento" para que Windows borre temporales automáticamente.</li>
+                                    <li>Vaya a la carpeta <code>Descargas</code> y elimine archivos viejos (installer .zip, .exe) que ya no use.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN: MANTENIMIENTO BÁSICO -->
+        <section id="basico">
+            <div class="card">
+                <h2>Mantenimiento Preventivo Básico</h2>
+                <p style="margin-bottom: 20px; text-align: justify;">
+                    Aquí se desarrollan las tareas esenciales que pueden realizarse sin conocimientos técnicos avanzados. 
+                    El contenido está estructurado en pasos secuenciales para mejorar el rendimiento general y prevenir fallas diarias.
+                </p>
+                <div class="accordion-group">
+                    <!-- Básico 1 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-eraser icon-left"></i> Limpieza de Archivos Temporales</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Los archivos temporales ocupan espacio innecesario.</p>
+                                <ol>
+                                    <li>Use la herramienta "Liberador de espacio en disco" (<code>cleanmgr</code>).</li>
+                                    <li>Seleccione también la opción de limpiar "Archivos de sistema" si el espacio es crítico.</li>
+                                    <li>Repita este proceso una vez al mes.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Básico 2 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-list icon-left"></i> Gestión de Programas de Inicio</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Mantenga solo lo esencial al iniciar:</p>
+                                <ol>
+                                    <li>Revise el Administrador de tareas > Pestaña Inicio.</li>
+                                    <li>Deshabilite programas de mensajería (ej. Spotify, Discord) si no los necesita al prender la PC.</li>
+                                    <li>Solo mantenga activos el antivirus y drivers gráficos si es necesario.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Básico 3 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-window-close icon-left"></i> Desinstalación de Software Innecesario</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Menos programas instalados = sistema más rápido.</p>
+                                <ol>
+                                    <li>Vaya a <strong>Panel de Control > Programas y características</strong>.</li>
+                                    <li>Ordene por fecha y busque programas que no reconozca o no use (juegos antiguos, barras de herramientas).</li>
+                                    <li>Clic derecho y <strong>Desinstalar</strong>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Básico 4 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fab fa-windows icon-left"></i> Verificación de Actualizaciones</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Mantener Windows seguro y optimizado:</p>
+                                <ol>
+                                    <li>Entre a <strong>Configuración > Actualización y seguridad</strong>.</li>
+                                    <li>Clic en <strong>Buscar actualizaciones</strong>.</li>
+                                    <li>Instale todas las actualizaciones "Calidad" y "Controladores" ofrecidas.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SECCIÓN: MANTENIMIENTO AVANZADO -->
+        <section id="avanzado">
+            <div class="card">
+                <h2>Mantenimiento Preventivo Avanzado</h2>
+                <p style="margin-bottom: 20px; text-align: justify;">
+                    Dirigido a usuarios con mayor interés en optimizar el rendimiento. Se explican procedimientos técnicos con un enfoque didáctico y seguro, 
+                    aclarando advertencias básicas para evitar daños.
+                </p>
+                <div class="accordion-group">
+                    <!-- Avanzado 1 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-tools icon-left"></i> Uso de Herramientas Administrativas</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Acceda al "Visor de eventos" para diagnosticar errores ocultos:</p>
+                                <ol>
+                                    <li>Clic derecho en el botón de Inicio > <strong>Visor de eventos</strong>.</li>
+                                    <li>En el menú izquierdo, expanda "Registros de Windows" y seleccione <strong>Sistema</strong>.</li>
+                                    <li>Busque iconos de "Error" rojos con una "X". Doble clic para ver detalles.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Avanzado 2 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-tachometer-alt icon-left"></i> Optimización de Servicios</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Detener servicios que consumen recursos sin usarse (ej. Superfetch en equipos con SSD):</p>
+                                <ol>
+                                    <li>Presione <code>Windows + R</code>, escriba <code>services.msc</code>.</li>
+                                    <li>Busque el servicio deseado.</li>
+                                    <li>Doble clic y en "Tipo de inicio" seleccione <strong>Deshabilitado</strong>.</li>
+                                </ol>
+                                <div class="warning-box">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Advertencia:</strong> No deshabilite servicios si no sabe qué hacen. Solo modifique servicios de rendimiento recomendados por guías confiables.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Avanzado 3 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-check-circle icon-left"></i> Comprobación de Errores del Disco</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Reparar sectores dañados físicamente o lógicamente:</p>
+                                <ol>
+                                    <li>Abra el Explorador de archivos, clic derecho en Disco Local (C:) > <strong>Propiedades</strong>.</li>
+                                    <li>Pestaña <strong>Herramientas</strong> > Clic en <strong>Comprobar</strong>.</li>
+                                    <li>Reinicie el equipo si Windows lo solicita para completar la reparación.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Avanzado 4 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span><i class="fas fa-shield-alt icon-left"></i> Revisión del Estado del Sistema (SFC)</span>
+                            <i class="fas fa-chevron-down chevron"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>El comando SFC repara archivos de sistema corruptos de Windows:</p>
+                                <ol>
+                                    <li>Clic derecho en Inicio > <strong>Windows PowerShell (Administrador)</strong> o Símbolo del sistema.</li>
+                                    <li>Escriba: <code>sfc /scannow</code> y presione Enter.</li>
+                                    <li>El proceso tardará unos minutos. Si dice " encontró archivos corruptos y los reparó con éxito", el problema está solucionado.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-author">
+                <i class="fas fa-code"></i> Luis Andres Ortiz Gonzalez
+            </div>
+            <p class="footer-links">Unidad Educativa Municipal Ciudad de Quevedo | Especialidad Informática</p>
+            
+            <div class="edu-tag-footer">
+                <i class="fas fa-graduation-cap"></i> Gratuito para fines educativos
+            </div>
+            
+            <div style="margin-top: 20px; font-size: 0.8rem; color: #6b7280;">
+                &copy; 2026 Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para cambiar de pestañas
+        function switchTab(event, sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active-section');
+            }
+
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Cerrar acordeones al cambiar para limpieza visual
+            const allAccordions = document.querySelectorAll('.accordion-item');
+            allAccordions.forEach(item => {
+                item.classList.remove('open');
+                const content = item.querySelector('.accordion-content');
+                if (content) {
+                    content.style.maxHeight = null;
+                }
+            });
+        }
+
+        // Función para los acordeones
+        function toggleAccordion(headerElement) {
+            const item = headerElement.parentElement;
+            const content = item.querySelector('.accordion-content');
+
+            const isOpen = item.classList.contains('open');
+
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(i => {
+                if (i !== item) {
+                    i.classList.remove('open');
+                    i.querySelector('.accordion-content').style.maxHeight = null;
+                }
+            });
+
+            if (!isOpen) {
+                item.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                item.classList.remove('open');
+                content.style.maxHeight = null;
+            }
+        }
+    </script>
+</body>
+</html>
